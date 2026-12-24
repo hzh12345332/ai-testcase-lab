@@ -33,7 +33,7 @@
 - 头部和正文之间**必须有一个空行**；正文不能为空
 - `source_type` ∈ {A,B,C}；`complexity` ∈ {simple, medium, complex}
 - `id` 不能重复；`scenario_tags` 用逗号分隔
-- （12/24 加练后补上）id 前缀必须与 `source_type` 一致；`scenario_tags` ≥ 2 个
+- id 前缀必须与 `source_type` 一致；`scenario_tags` ≥ 2 个
 
 ## 5. 三类来源 & 复杂度口径
 

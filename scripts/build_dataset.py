@@ -47,6 +47,8 @@ def parse(text):
                 errors.append("%s 缺字段 %s" % (rid, k))
         if card.get("source_type") not in OK_SOURCE:
             errors.append("%s 的 source_type 要是 A/B/C" % rid)
+        if rid[4] != card.get("source_type"):
+            errors.append("%s 的 id 与 source_type 不匹配" % rid)
         if card.get("complexity") not in OK_COMPLEX:
             errors.append("%s 的 complexity 要是 simple/medium/complex" % rid)
         text_body = "\n".join(body).strip()
@@ -55,6 +57,8 @@ def parse(text):
         card["scenario_tags"] = [
             t.strip() for t in re.split(r"[,，]", card.get("scenario_tags", "")) if t.strip()
         ]
+        if len(card["scenario_tags"]) < 2:
+            errors.append("%s 的 scenario_tags 至少要有 2 个" % rid)
         card["text"] = text_body
         out.append(card)
     return out, errors
