@@ -7,14 +7,14 @@ source_type: A
 source_url: https://dummyjson.com/docs/auth
 license: 公开文档
 complexity: simple
-scenario_tags: 登录, 凭证, 鉴权, 异常
+scenario_tags: 登录成功, 账号 / 密码错误, 账号 / 密码为空, 带 token 访问/auth/me 成功, 不带 token 访问 /auth/me（401）, 无效或过期 token（401）, refreshToken 换新 token, refreshToken 失效, expiresInMins 边界
 title: 用户登录与访问凭证
 
 **角色**：DummyJSON 用户
 **目标**：用用户名 + 密码登录拿到访问凭证，并用凭证访问需要登录的接口
 **主流程**：1) POST /auth/login 提交 username、password（可选 expiresInMins，默认 60）；2) 成功返回用户信息 + accessToken + refreshToken（同时写 cookie）；3) 带 Authorization: Bearer <accessToken> 访问 GET /auth/me；4) 用 POST /auth/refresh + refreshToken 换新 accessToken
 **业务规则**：用户名、密码必填；expiresInMins 可选，默认 60 分钟；accessToken 用于访问 /auth/me；refreshToken 仅用于换新 token；不传 refreshToken 时用 cookie 里的
-**异常/边界**：用户名为空、密码为空、用户名或密码错误、不带 token 访问 /auth/me、token 无效/过期、refreshToken 无效/缺失、expiresInMins 取边界值（0 / 负数 / 很大）
+**异常/边界**：用户名为空、密码为空、用户名或密码错误（文档未写 → 待验证）、不带 token 访问 /auth/me、token 无效/过期、refreshToken 无效/缺失、expiresInMins 取边界值（0 / 负数 / 很大）
 **验收标准**：登录成功返回 200 + 用户信息与两个 token；带有效 token 调 /auth/me 返回用户信息；不带 token → 401（Access Token is required）；无效 token → 401（Invalid/Expired Token!）；/auth/refresh 用有效 refreshToken 返回新 accessToken
 
 === REQ-A-002 ===
@@ -22,7 +22,7 @@ source_type: A
 source_url: https://dummyjson.com/docs/carts
 license: 公开文档
 complexity: simple
-scenario_tags: 加购, 商品明细, 数量, 金额计算, 字段校验, 模拟行为
+scenario_tags: 加购成功, 缺 userId, products 为空, quantity=0, quantity 为负数, 商品 id 不存在, 重复商品 id, total 金额计算, totalQuantity / totalProducts 统计, 不落库（模拟）
 title: 添加购物车（模拟接口）
 
 **角色**：购物车的调用方（前端/测试）
@@ -37,7 +37,7 @@ source_type: B
 source_url: 自撰（直播运营经验脱敏）
 license: 自撰，脱敏
 complexity: medium
-scenario_tags: 直播预约, 开播提醒, 状态流转, 异常
+scenario_tags: 预约成功, 重复预约, 取消预约, 取消后重新预约, 开播时间已过不可预约, 改期后重新提醒, 通知被关闭, 提醒发送失败重试, 主播取消直播
 title: 直播间预约与开播提醒
 
 **角色**：观众（预约方）、主播（开播方）
@@ -52,7 +52,7 @@ source_type: C
 source_url: https://github.com/qinxuedong/Gods-Workbench/issues/1064
 license: FSL-1.1-Apache-2.0（仓库 LICENSE）
 complexity: complex
-scenario_tags: 项目隔离, 分桶落盘, 旧数据兼容, 路径安全, 失败处理, 并发
+scenario_tags: 新项目分桶落盘, 旧 media_output 可读, 公共素材原地不动, 重名不覆盖, 跨项目越权, 目录穿越与符号链接, 并发导出, 磁盘失败, projects_root 不可达
 title: 项目生成与导出媒体按项目目录分桶落盘
 
 **角色**：本地创作者

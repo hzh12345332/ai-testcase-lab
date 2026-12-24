@@ -79,6 +79,7 @@ def main():
     DST.write_text(
         "\n".join(json.dumps(c, ensure_ascii=False) for c in cards) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     srcs = sorted({c["source_type"] for c in cards})
     comp = sorted({c["complexity"] for c in cards})

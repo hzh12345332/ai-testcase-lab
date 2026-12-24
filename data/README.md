@@ -15,7 +15,7 @@
 | source_url | string | 原始链接；自撰写「自撰（……脱敏）」 | https://... |
 | license | string | 许可 / 公开说明 | 公开文档 / MIT |
 | complexity | simple/medium/complex | 复杂度 | medium |
-| scenario_tags | string[] | 场景标签（≥2 个） | ["登录","异常"] |
+| scenario_tags | string[] | 这条需求要覆盖的具体场景清单（可逐条判断）；每条 4–10 个 | ["登录成功","账号/密码错误","账号/密码为空"] |
 | title | string | 需求标题 | 用户登录与访问凭证 |
 | text | string | 需求正文（6 段 Markdown） | **角色**：… |
 
