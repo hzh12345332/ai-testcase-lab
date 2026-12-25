@@ -1,0 +1,128 @@
+[
+    {
+        "case_id": "CAL-001",
+        "req_id": "REQ-A-001",
+        "precondition": "已注册账号 emilys/emilyspass，已拿到有效 accessToken",
+        "steps": "带 Authorization: Bearer <accessToken> 调 GET /auth/me",
+        "expected": "返回 200，响应含 id、username、email",
+        "scenario_tags": [
+            "带 token 访问/auth/me 成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 5,
+                "executable": 5,
+                "coverage": 5
+            },
+            "verdict": "可直接采用"
+        }
+    },
+    {
+        "case_id": "CAL-002",
+        "req_id": "REQ-A-001",
+        "precondition": "已注册账号 emilys",
+        "steps": "POST /auth/change-password 提交旧密码、新密码",
+        "expected": "200，密码修改成功",
+        "scenario_tags": [
+            "修改密码"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 0,
+                "executable": 5,
+                "coverage": 5
+            },
+            "verdict": "弃用"
+        }
+    },
+    {
+        "case_id": "CAL-003",
+        "req_id": "REQ-A-001",
+        "precondition": "进入登录页面",
+        "steps": "测试登录功能正常",
+        "expected": "登录成功",
+        "scenario_tags": [
+            "登录成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 4,
+                "executable": 0,
+                "coverage": 3
+            },
+            "verdict": "弃用"
+        }
+    },
+    {
+        "case_id": "CASE-B-001",
+        "req_id": "REQ-B-001",
+        "precondition": "观众已登录，且存在一场未开播的直播预告（标题/主播/开播时间可见）",
+        "steps": "点击「预约」",
+        "expected": "按钮变成「已预约」，并且预约列表里出现该场直播，开播前 15 分钟和开播时在网站内收到开播提醒",
+        "scenario_tags": [
+            "预约成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 4,
+                "executable": 5,
+                "coverage": 5
+            },
+            "verdict": "可直接采用"
+        }
+    },
+    {
+        "case_id": "CASE-B-002",
+        "req_id": "REQ-B-001",
+        "precondition": "有直播间",
+        "steps": "点击「预约」",
+        "expected": "开播前收到提醒",
+        "scenario_tags": [
+            "预约成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 4,
+                "executable": 1,
+                "coverage": 0
+            },
+            "verdict": "弃用"
+        }
+    },
+    {
+        "case_id": "CASE-B-003",
+        "req_id": "REQ-B-001",
+        "precondition": "有一场可以预约的直播，且观众已经登录",
+        "steps": "点击「预约」",
+        "expected": "显示「已预约」，并且该场直播进入预约列表，开播前 15 分钟和开播时在网站内收到开播提醒",
+        "scenario_tags": [
+            "预约成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 4,
+                "executable": 5,
+                "coverage": 2
+            },
+            "verdict": "修改后采用"
+        }
+    },
+    {
+        "case_id": "CASE-B-004",
+        "req_id": "REQ-B-001",
+        "precondition": "观众账号已登录，直播预告页显示一场尚未开始的直播（有标题、主播名、开播时间）",
+        "steps": "在预告页点击「预约」按钮",
+        "expected": "提示「预约成功」；到开播前 15 分钟和开播那一刻，各收到一条站内信提醒",
+        "scenario_tags": [
+            "预约成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 4,
+                "executable": 5,
+                "coverage": 2
+            },
+            "verdict": "修改后采用"
+        }
+    }
+]
