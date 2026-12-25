@@ -48,7 +48,7 @@
             "scores": {
                 "validity": 4,
                 "executable": 0,
-                "coverage": 3
+                "coverage": 5
             },
             "verdict": "弃用"
         }
@@ -102,9 +102,9 @@
             "scores": {
                 "validity": 4,
                 "executable": 5,
-                "coverage": 2
+                "coverage": 0
             },
-            "verdict": "修改后采用"
+            "verdict": "弃用"
         }
     },
     {
