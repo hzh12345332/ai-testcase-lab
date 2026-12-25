@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""项目 3 评分器 —— 最小闭环（先让 7 条样例能走通）"""
+"""项目 3 评分器 v0：按 docs/scoring.md v2 给一条用例规则打分。
+
+用法：python src/scorer.py
+读 data/requirements.jsonl + review/calibration-cases.json；
+“已有用例” = 同 req_id、排在当前样例之前的样例（按文件顺序）。
+"""
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEIGHTS = {"validity": 0.4, "executable": 0.3, "coverage": 0.3}
+SIM_THRESHOLD = 0.85  # 待实验（12/28–29）：先沿用 scoring.md 的值
+
+# 判据 → 可观察特征（规则 v0）
 ACTION_RE = re.compile(r"点击|输入|提交|调用|调\s|打开|访问|请求|发送|选择|进入|删除|取消|修改|上传|\b(GET|POST|PUT|DELETE|PATCH)\b")
 EXPECT_RE = re.compile(r"\b[1-5]\d\d\b|「[^」]+」|返回|含|变成|显示|出现|等于|列表")
+BOUNDARY_RE = re.compile(r"重复|为空|非法|无效|过期|取消|并发|越权|重名|失败|重试|负数|不存在|已过|关闭|边界|超时|权限")
 PRECOND_RE = re.compile(r"已|存在|有一场|账号|token|进入|登录|注册")
 CHANNEL_RE = re.compile(r"网站内|站内信|短信|邮件|App|推送")
 PATH_RE = re.compile(r"(?<![A-Za-z0-9_])/[A-Za-z][A-Za-z0-9_\-/]*")
-SIM_THRESHOLD = 0.85  # 待实验（12/28–29）：先沿用 scoring.md 的值
-BOUNDARY_RE = re.compile(r"重复|为空|非法|无效|过期|取消|并发|越权|重名|失败|重试|负数|不存在|已过|关闭|边界|超时|权限")
 
 
 def load_requirements():
@@ -23,20 +30,25 @@ def load_requirements():
         reqs[r["id"]] = r
     return reqs
 
+
 def norm(s):
     return re.sub(r"[\s，。；：、（）()「」“”\"'/,.;:!?\-]", "", s)
+
 
 def bigrams(s):
     s = norm(s)
     return {s[i:i + 2] for i in range(len(s) - 1)}
 
+
 def case_text(case):
     return " ".join(str(case.get(k, "")) for k in ("precondition", "steps", "expected"))
+
 
 def similarity(a, b):
     """相似度 v0：用例正文（前置+步骤+预期）的字符 2-gram Jaccard。"""
     A, B = bigrams(case_text(a)), bigrams(case_text(b))
     return len(A & B) / len(A | B) if A | B else 0.0
+
 
 def validity(case, req):
     """维度一 有效性：找得到功能吗？有没有需求没写的细节？"""
@@ -60,6 +72,7 @@ def validity(case, req):
         return 4, "补了需求没写的细节：%s" % "、".join(missing)
     return 4, "预期只有方向，没写需求里的具体细节"
 
+
 def executable(case):
     """维度二 可执行性：三要素齐吗？步骤是动作吗？前置/预期具体吗？"""
     pre, steps, exp = case["precondition"].strip(), case["steps"].strip(), case["expected"].strip()
@@ -78,6 +91,7 @@ def executable(case):
         return 2, "前置条件缺关键项"
     return 1, "前置和预期都得猜"
 
+
 def coverage(case, existing):
     """维度三 覆盖贡献：先查重；再看场景标签；再看新边界。"""
     if not existing:
@@ -95,6 +109,7 @@ def coverage(case, existing):
     if BOUNDARY_RE.search(case_text(case)):
         return 3, False, "同场景但带新边界/异常"
     return 2, False, "同场景、无新边界/异常"
+
 
 def verdict(scores, total, dedupe_hit):
     """scoring.md §4/§5：查重命中 → 一票否决 → 总分阈值 → 覆盖贡献封顶。"""
@@ -128,12 +143,25 @@ def score_case(case, req, existing):
 def main():
     cases = json.loads((ROOT / "review" / "calibration-cases.json").read_text(encoding="utf-8"))
     reqs = load_requirements()
-    done = []
+    done, ok = [], 0
     for c in cases:
         existing = [x for x in done if x["req_id"] == c["req_id"]]
         res = score_case(c, reqs[c["req_id"]], existing)
-        print(res["case_id"], res["scores"], res["total"], res["verdict"])
+        expected = c.get("expect", {}).get("verdict", "")
+        same = res["verdict"] == expected
+        ok += same
+        print("%-10s %s total=%-4s %-5s 手写:%-5s %s" % (
+            res["case_id"], res["scores"], res["total"], res["verdict"],
+            expected, "OK" if same else "!! 不一致"))
+        print("           理由: " + " | ".join("%s=%s" % kv for kv in res["reasons"].items()))
         done.append(c)
+    print("判定一致: %d/%d" % (ok, len(cases)))
+    print("--- 相似度（字符 2-gram Jaccard）---")
+    for rid in ("REQ-A-001", "REQ-B-001"):
+        group = [c for c in cases if c["req_id"] == rid]
+        for i in range(len(group)):
+            for j in range(i + 1, len(group)):
+                print("%s ↔ %s = %.3f" % (group[i]["case_id"], group[j]["case_id"], similarity(group[i], group[j])))
 
 
 if __name__ == "__main__":
