@@ -124,5 +124,41 @@
             },
             "verdict": "修改后采用"
         }
+    },
+    {
+        "case_id": "EXTRA-001",
+        "req_id": "REQ-A-002",
+        "precondition": "已知商品 1、商品 2 的单价（可在商品详情里查到）",
+        "steps": "POST /carts/add，请求体 {\"userId\": 5, \"products\": [{\"id\": 1, \"quantity\": 2}, {\"id\": 2, \"quantity\": 1}]}",
+        "expected": "返回 200；新建 cart 的 id 为新值；products 有 2 条且每条含 id、title、price、quantity、total；products[0].quantity = 2、products[1].quantity = 1；total == Σ(products[i].price × products[i].quantity)，且 totalQuantity == 3、totalProducts == 2；userId = 5；含 discountedTotal",
+        "scenario_tags": [
+            "加购成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 4,
+                "executable": 5,
+                "coverage": 5
+            },
+            "verdict": "可直接采用"
+        }
+    },
+    {
+        "case_id": "EXTRA-002",
+        "req_id": "REQ-A-002",
+        "precondition": "已知商品价格",
+        "steps": "点击「加购」",
+        "expected": "加购成功",
+        "scenario_tags": [
+            "加购成功"
+        ],
+        "expect": {
+            "scores": {
+                "validity": 4,
+                "executable": 0,
+                "coverage": 1
+            },
+            "verdict": "弃用"
+        }
     }
 ]
