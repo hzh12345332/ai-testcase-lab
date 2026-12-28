@@ -1,0 +1,22 @@
+## REQ-C-001 10.4 min
+有需要导出的项目 | 使用了 projects_root 后不手动更改导出位置进行导出 | 不写死在 media_outpu，而是写入 <ProjectsRoot>/<项目名__短ID>/<阶段子目录> | 新项目分桶落盘
+有旧 media_output | 访问旧 media_output | 旧 media_output 历史文件继续可读可播可删 | 旧 media_output 可读
+有需要导出的项目 | 导出至已损坏的磁盘路径 | 有明确报错、不会写半文件、不会登记脏资产 | 磁盘失败
+无 projects_root | 导出项目 | 显示：fail-closed 报错。不静默回退 | projects_root 不可达
+有多个可导出的同名项目 | 同时导出多个同名项目 | 不进行静默覆盖，弹出命名确定。 | 重名不覆盖
+
+
+## REQ-A-001 12.8 min
+已注册账号密码：emilys/emilyspass | 点击POST /auth/login 提交 username、password、expiresInMins = 0，然后访问 GET /auth/me | 成功返回用户信息 + accessToken + refreshToken，在访问 GET /auth/me 时显示 Invalid/Expired Token! | 登录成功、expiresInMins 边界、无效或过期 token（401）
+用户已登录，获得 accessToken + refreshToken | 带 Authorization: Bearer <accessToken> 访问 GET /auth/me | 成功返回用户信息，状态码 200 | 带 token 访问/auth/me 成功
+无 | 直接访问 GET /auth/me | 显示 Access Token is required，状态码 401，不会返回用户信息。 | 不带 token 访问 /auth/me（401）
+已注册账号密码：emilys/emilyspass | 点击POST /auth/login 提交账号：emilys 密码：emilys | 显示账号/密码错误。（待验证） | 账号 / 密码错误
+用户已登录，获得 accessToken + refreshToken | 等待 accessToken 过期后访问  GET /auth/me | 显示 Invalid/Expired Token! 状态码 401，不会返回用户信息。 | 无效或过期 token（401）
+
+
+## REQ-B-001 10.8 min
+观众已登录，有可预约的直播 | 点击「预约」 | 「预约」变为灰色，多出「取消」。预约列表多出该场直播 | 预约成功
+观众已预约直播 | 主播更换开播时间 | 观众收到提醒：开播时间已更改。 | 改期后重新提醒
+观众已预约该场直播 | 再次点击「预约」 | 显示：已预约该场直播，无需再次预约。 | 重复预约
+直播已经开始 | 观众在直播开始后点击「预约」 | 显示：该场直播已开播，可以直接进入无需预约 | 开播时间已过不可预约
+观众已预约 | 关闭平台的通知功能 | 收不到开播前的提醒，也无法收到如更改开播时间的通知。 | 通知被关闭

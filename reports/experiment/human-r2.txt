@@ -1,0 +1,22 @@
+## REQ-B-001 12 min
+观众已登录且已预约直播 | 点击「取消」后点击「预约」 | 直播先从预约列表中消失后又重新出现在预约列表中 | 取消后重新预约
+观众已预约且到达发送提醒的时间 | 发送提醒 | 显示发送提醒失败，自动进入重试并显示重试次数 | 提醒发送失败重试
+有已经被预约的直播 | 主播取消直播 | 预约了该场直播的观众收到提醒：主播已取消该场直播。并且从直播列表和预约列表消失 | 主播取消直播
+观众已经预约直播 | 点击「取消」 | 直播先从预约列表中消失，收到提醒：您已取消预约该场直播。 | 取消预约
+观众已登录且有可预约的直播 | 点击「预约」 | 预约列表出现该场直播，显示：您已预约该场直播，在开播前您会收到提醒。 | 预约成功
+
+
+## REQ-C-001 12.2 min
+有可导出项目 | 把该项目导出至其他项目目录下 | 导出时被拦截，显示无法进行目录穿越 | 目录穿越与符号链接
+有旧 media_output | 通过原路径索引旧 media_output | 旧路径不 404/断链，可以正常索引至旧 media_output | 旧 media_output 可读
+有需要生成的媒体内容 | 使用默认的生成路径进行生成 | 不固定死在media_output/下，而是写入 <ProjectsRoot>/<项目名__短ID>/<阶段子目录> | 新项目分桶落盘
+有多个可导出项目 | 同时导出多个项目 | 询问每个项目如何命名，不会静默覆盖同名文件 | 并发导出、重名不覆盖
+有可导出项目 | 把该项目导出至已损坏的磁盘目录下 | 有明确报错、不会写半文件、不登记脏资产 | 磁盘失败
+
+
+## REQ-A-001 13.5 min
+登录成功并且有accessToken + refreshToken | /auth/refresh 用有效 refreshToken 返回新 accessToken，使用新 accessToken 访问 GET /auth/me | 新 accessToken 与原 accessToken 不同且可以访问 GET /auth/me，状态码 200 | 带 token 访问/auth/me 成功、refreshToken 换新 token
+登录成功并且有accessToken + refreshToken | 在 refreshToken 过期后通过 /auth/refresh 使用 refreshToken | 显示该 refreshToken 已过期，并且不生成新 accessToken | refreshToken 失效
+有已注册账号密码：emilys/emilyspass |  POST /auth/login 提交 username、password | 状态码 200，成功返回用户信息 + accessToken + refreshToken | 登录成功
+无 | 直接访问 /auth/me | 显示：Access Token is required。并且拒绝访问。状态码 401 | 不带 token 访问 /auth/me（401）
+登录成功并且获得accessToken | 等待 accessToken 过期后访问 /auth/me | 显示：Invalid/Expired Token!。并且拒绝访问，状态码 401。 | 无效或过期 token（401）

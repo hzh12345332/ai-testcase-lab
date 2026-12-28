@@ -1,0 +1,9 @@
+{"run": 1, "req_id": "REQ-A-001", "minutes": 13.8, "cases": 5}
+{"run": 1, "req_id": "REQ-B-001", "minutes": 13.0, "cases": 5}
+{"run": 1, "req_id": "REQ-C-001", "minutes": 12.8, "cases": 5}
+{"run": 2, "req_id": "REQ-A-001", "minutes": 13.5, "cases": 5}
+{"run": 2, "req_id": "REQ-B-001", "minutes": 12.0, "cases": 5}
+{"run": 2, "req_id": "REQ-C-001", "minutes": 12.2, "cases": 5}
+{"run": 3, "req_id": "REQ-A-001", "minutes": 12.8, "cases": 5}
+{"run": 3, "req_id": "REQ-B-001", "minutes": 10.8, "cases": 5}
+{"run": 3, "req_id": "REQ-C-001", "minutes": 10.4, "cases": 5}

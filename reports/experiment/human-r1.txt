@@ -1,0 +1,21 @@
+## REQ-A-001 13.8 min
+已注册账号 username: 'emilys', password: 'emilyspass' | POST /auth/login 提交 username: 'emilys', password: 'emilyspass' | 状态码200，成功返回用户信息 + accessToken + refreshToken | 登录成功
+已注册账号 username: 'emilys', password: 'emilyspass' | POST /auth/login 提交 username: 'emilys', password: '' | 显示密码不能为空（待验证） | 账号 / 密码为空
+已经成功登录，拿到Authorization: Bearer <accessToken> | 带 Authorization: Bearer <accessToken> 访问 GET /auth/me | 状态码200，成功返回用户信息 | 带 token 访问/auth/me 成功
+无 | 直接访问 /auth/me | 状态码 401，显示 Access Token is required | 不带 token 访问 /auth/me（401）
+已经成功登录，拿到Authorization: Bearer <accessToken> | 在 accessToken 过期后访问 /auth/me | 状态码 401，显示 Invalid/Expired Token! | 无效或过期 token（401）
+
+## REQ-B-001 13.0 min
+观众已登录，有可预约的直播 | 点击「预约」 | 开播前 15 分钟和开播时收到提醒，预约列表出现该场直播 | 预约成功
+观众已登录，有可预约的直播 | 点击「预约」后再次点击「预约」 | 显示您已预约此场直播，请勿重复预约 | 重复预约
+观众已预约直播 | 点击「取消」 | 该场直播从预约列表消失 | 取消预约
+观众已登录，直播已开播 | 点击「预约」 | 显示直播已经开始无法进行预约 | 开播时间已过不可预约
+观众已预约直播 | 直播方更改开播时间 | 观众收到提醒开播时间已更改，以最新的开播时间为准 | 改期后重新提醒
+
+
+## REQ-C-001 12.8 min
+有可导出项目 | 导出项目到可写目录 | 写入 <ProjectsRoot>/<项目名__短ID>/<阶段子目录> | 新项目分桶落盘
+有可导出项目 | 导出项目到不可写目录 | 有明确报错、不写半文件、不登记脏资产 | 磁盘失败
+有旧 media_output | 对 media_output 进行操作 | 旧 media_output 文件预览/下载/读取/删除全正常 | 旧 media_output 可读
+有多个可导出项目 | 将多个项目命名为相同的名字进行导出 | 提示命名相同，没有进行静默覆盖 | 重名不覆盖
+有公共素材 | 在不同位置索引公共素材 | 全局公共素材不需要移动位置，即可被原地索引 | 公共素材原地不动
