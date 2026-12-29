@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>Day 60 项目 3 实验图表</title>
+<style>
+body{font-family:Microsoft YaHei,PingFang SC,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#222;line-height:1.6}
+h1{color:#1F4E79;font-size:22px}h2{color:#1F4E79;font-size:16px;margin-top:28px}
+section{border-top:1px solid #ddd;padding-top:12px}img{width:100%;height:auto;border:1px solid #eee}
+.note{color:#666;font-size:12px}
+</style></head><body>
+<h1>项目 3 实验图表（Day 60，2026-12-29）</h1>
+<p>数据：<code>reports/experiment/metrics.json</code>（由 <code>src/metrics.py</code> 计算）；图：<code>src/charts.py</code> 用 Python 标准库生成 SVG（本机无 matplotlib）。口径见 <code>docs/experiment.md</code> §5。</p>
+<section><h2>图 1｜覆盖率（3 轮均值 ± 样本标准差）</h2><img src="01-coverage.svg" alt="图 1｜覆盖率（3 轮均值 ± 样本标准差）"><p>AI 每轮覆盖率 80.2% ± 7.7pp 高于人工 59.3% ± 3.7pp，但 A-001 的 AI 三轮是 55.6% / 100.0% / 55.6%：只报最高那次会藏掉方差。</p></section>
+<section><h2>图 2｜每轮耗时与端到端提效比</h2><img src="02-efficiency.svg" alt="图 2｜每轮耗时与端到端提效比"><p>人工约 37.1 min/轮，AI 端到端约 16.1 min/轮；端到端 2.32× ± 0.21（逐轮 2.24× / 2.16× / 2.56×）。生成只有 8.9–16.4 s，复核才是大头。</p></section>
+<section><h2>图 3｜规则有效率、人工可采纳率、一致率</h2><img src="03-agreement.svg" alt="图 3｜规则有效率、人工可采纳率、一致率"><p>规则有效率 82.2%，人工可采纳率 100%，两者一致率只有 60.0%：18 条分歧 = A 类 8（规则误杀）+ B 类 10（规则过宽）。</p></section>
+<section><h2>图 4｜阈值扫描：误判数</h2><img src="04-threshold.svg" alt="图 4｜阈值扫描：误判数"><p>0.85 三方法都是 TP0 / FP0 / FN2 / TN8；最佳 2-gram 0.40、3-gram 0.30、字集合 0.60（均 TP1 / FP0 / FN1）；B-001↔B-002 分数倒挂 → 特征问题，不是阈值问题；SIM_THRESHOLD 保持 0.85。</p></section>
+<p class="note">全部数字可从 <code>reports/experiment/</code> 下的 JSONL 复算；本页与 SVG 可离线打开。由 src/charts.py 生成，勿手改。</p>
+</body></html>

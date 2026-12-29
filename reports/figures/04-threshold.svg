@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400" role="img">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="24" y="30" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold" fill="#1F4E79">去重阈值扫描：误判数（FP+FN）随阈值变化</text>
+<text x="24" y="50" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#595959">10 对标注（重复 2 / 不重复 8）× 3 方法 × 17 阈值；虚线 0.85 为现阈值；圈出的是各方法最佳点（如 2-gram 0.40）</text>
+<rect x="24" y="62" width="12" height="12" fill="#1F4E79"/>
+<text x="41" y="72" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#333333">2-gram</text>
+<rect x="139" y="62" width="12" height="12" fill="#C9A227"/>
+<text x="156" y="72" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#333333">3-gram</text>
+<rect x="254" y="62" width="12" height="12" fill="#6B8E23"/>
+<text x="271" y="72" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="11" fill="#333333">字集合</text>
+<line x1="64" y1="342.0" x2="738" y2="342.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="56" y="346.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959" text-anchor="end">0</text>
+<line x1="64" y1="302.3" x2="738" y2="302.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="56" y="306.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959" text-anchor="end">1</text>
+<line x1="64" y1="262.7" x2="738" y2="262.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="56" y="266.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959" text-anchor="end">2</text>
+<line x1="64" y1="223.0" x2="738" y2="223.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="56" y="227.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959" text-anchor="end">3</text>
+<line x1="64" y1="183.3" x2="738" y2="183.3" stroke="#E6E6E6" stroke-width="1"/>
+<text x="56" y="187.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959" text-anchor="end">4</text>
+<line x1="64" y1="143.7" x2="738" y2="143.7" stroke="#E6E6E6" stroke-width="1"/>
+<text x="56" y="147.7" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959" text-anchor="end">5</text>
+<line x1="64" y1="104.0" x2="738" y2="104.0" stroke="#E6E6E6" stroke-width="1"/>
+<text x="56" y="108.0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959" text-anchor="end">6</text>
+<line x1="64" y1="342" x2="738" y2="342" stroke="#BFBFBF" stroke-width="1"/>
+<line x1="64" y1="104" x2="64" y2="342" stroke="#BFBFBF" stroke-width="1"/>
+<line x1="64.0" y1="104" x2="64.0" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="64.0" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.10</text>
+<line x1="148.2" y1="104" x2="148.2" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="148.2" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.20</text>
+<line x1="232.5" y1="104" x2="232.5" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="232.5" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.30</text>
+<line x1="316.8" y1="104" x2="316.8" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="316.8" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.40</text>
+<line x1="401.0" y1="104" x2="401.0" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="401.0" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.50</text>
+<line x1="485.2" y1="104" x2="485.2" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="485.2" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.60</text>
+<line x1="569.5" y1="104" x2="569.5" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="569.5" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.70</text>
+<line x1="653.8" y1="104" x2="653.8" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="653.8" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.80</text>
+<line x1="738.0" y1="104" x2="738.0" y2="342" stroke="#E6E6E6" stroke-width="1"/>
+<text x="738.0" y="362" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#333333" text-anchor="middle">0.90</text>
+<text x="716" y="388" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#595959">阈值</text>
+<line x1="695.9" y1="104" x2="695.9" y2="342" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="687.9" y="98" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="10" fill="#C0392B" text-anchor="middle">0.85（现）</text>
+<polyline points="64.0,143.7 106.1,183.3 148.2,223.0 190.4,262.7 232.5,262.7 274.6,302.3 316.8,302.3 358.9,262.7 401.0,262.7 443.1,262.7 485.2,262.7 527.4,262.7 569.5,262.7 611.6,262.7 653.8,262.7 695.9,262.7 738.0,262.7" fill="none" stroke="#1F4E79" stroke-width="2"/>
+<circle cx="64.0" cy="143.7" r="2.6" fill="#1F4E79"/>
+<circle cx="106.1" cy="183.3" r="2.6" fill="#1F4E79"/>
+<circle cx="148.2" cy="223.0" r="2.6" fill="#1F4E79"/>
+<circle cx="190.4" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="232.5" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="274.6" cy="302.3" r="2.6" fill="#1F4E79"/>
+<circle cx="316.8" cy="302.3" r="2.6" fill="#1F4E79"/>
+<circle cx="358.9" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="401.0" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="443.1" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="485.2" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="527.4" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="569.5" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="611.6" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="653.8" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="695.9" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="738.0" cy="262.7" r="2.6" fill="#1F4E79"/>
+<circle cx="316.8" cy="302.3" r="5.5" fill="none" stroke="#1F4E79" stroke-width="2"/>
+<text x="316.8" y="293.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9" fill="#1F4E79" text-anchor="middle">best 0.40</text>
+<polyline points="64.0,183.3 106.1,262.7 148.2,302.3 190.4,302.3 232.5,302.3 274.6,262.7 316.8,262.7 358.9,262.7 401.0,262.7 443.1,262.7 485.2,262.7 527.4,262.7 569.5,262.7 611.6,262.7 653.8,262.7 695.9,262.7 738.0,262.7" fill="none" stroke="#C9A227" stroke-width="2"/>
+<circle cx="64.0" cy="183.3" r="2.6" fill="#C9A227"/>
+<circle cx="106.1" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="148.2" cy="302.3" r="2.6" fill="#C9A227"/>
+<circle cx="190.4" cy="302.3" r="2.6" fill="#C9A227"/>
+<circle cx="232.5" cy="302.3" r="2.6" fill="#C9A227"/>
+<circle cx="274.6" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="316.8" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="358.9" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="401.0" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="443.1" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="485.2" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="527.4" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="569.5" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="611.6" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="653.8" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="695.9" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="738.0" cy="262.7" r="2.6" fill="#C9A227"/>
+<circle cx="232.5" cy="302.3" r="5.5" fill="none" stroke="#C9A227" stroke-width="2"/>
+<text x="232.5" y="293.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9" fill="#C9A227" text-anchor="middle">best 0.30</text>
+<polyline points="64.0,143.7 106.1,143.7 148.2,143.7 190.4,104.0 232.5,183.3 274.6,183.3 316.8,183.3 358.9,223.0 401.0,262.7 443.1,262.7 485.2,302.3 527.4,262.7 569.5,262.7 611.6,262.7 653.8,262.7 695.9,262.7 738.0,262.7" fill="none" stroke="#6B8E23" stroke-width="2"/>
+<circle cx="64.0" cy="143.7" r="2.6" fill="#6B8E23"/>
+<circle cx="106.1" cy="143.7" r="2.6" fill="#6B8E23"/>
+<circle cx="148.2" cy="143.7" r="2.6" fill="#6B8E23"/>
+<circle cx="190.4" cy="104.0" r="2.6" fill="#6B8E23"/>
+<circle cx="232.5" cy="183.3" r="2.6" fill="#6B8E23"/>
+<circle cx="274.6" cy="183.3" r="2.6" fill="#6B8E23"/>
+<circle cx="316.8" cy="183.3" r="2.6" fill="#6B8E23"/>
+<circle cx="358.9" cy="223.0" r="2.6" fill="#6B8E23"/>
+<circle cx="401.0" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="443.1" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="485.2" cy="302.3" r="2.6" fill="#6B8E23"/>
+<circle cx="527.4" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="569.5" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="611.6" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="653.8" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="695.9" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="738.0" cy="262.7" r="2.6" fill="#6B8E23"/>
+<circle cx="485.2" cy="302.3" r="5.5" fill="none" stroke="#6B8E23" stroke-width="2"/>
+<text x="485.2" y="293.3" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="9" fill="#6B8E23" text-anchor="middle">best 0.60</text>
+</svg>
